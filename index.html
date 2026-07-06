@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMKM Desa Karya Maju - Beranda</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --umkm-primary: #198754; /* Hijau Alam Segar untuk identitas Pertanian/Makanan */
+        --umkm-secondary: #ff9800; /* Jingga Keemasan hangat untuk aksen UMKM */
+        --umkm-light: #f4f7f4; /* Latar belakang cerah natural */
+        --umkm-dark: #212529;
+      }
+      body {
+        background-color: var(--umkm-light);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      main {
+        flex: 1;
+      }
+      .navbar {
+        background-color: var(--umkm-primary) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .navbar-logo {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+      }
+      .hero-section {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+          url("https://i.ibb.co.com/6cDRKJDy/48df9281-97e1-47ce-b099-c797c34de685.png")
+            no-repeat center center;
+        background-size: cover;
+        color: white;
+        padding: 100px 0;
+        border-radius: 20px;
+      }
+      .btn-warning {
+        background-color: var(--umkm-secondary) !important;
+        border-color: var(--umkm-secondary) !important;
+        color: white !important;
+      }
+      .btn-warning:hover {
+        background-color: #e68a00 !important;
+      }
+      footer {
+        background-color: var(--umkm-primary);
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center"
+          href="index.html"
+        >
+          <img
+            src="https://i.ibb.co.com/zWyJqbP4/63d84f56-8a97-413e-bf5d-bd69e391b74b-removebg-preview.png"
+            alt="Logo UMKM Desa Karya Maju"
+            class="navbar-logo me-2"
+          />
+          UMKM Desa Karya Maju
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto fw-medium">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tentang.html">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="katalog.html">Katalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="bayar.html">Bayar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="kontak.html">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="hero-section text-center mb-5 shadow">
+        <div class="container px-4">
+          <h1 class="display-4 fw-bold">
+            Produk Olahan Dan Hasil Pertanian Desa
+          </h1>
+          <p class="lead text-white-50">
+            Menghadirkan produk olahan makanan berkualitas tinggi langsung dari
+            tempat produksi dan hasil dari Petani lokal.
+          </p>
+          <a
+            href="katalog.html"
+            class="btn btn-warning btn-lg fw-bold mt-3 shadow-sm"
+            >Lihat Produk</a
+          >
+        </div>
+      </div>
+
+      <div class="row text-center my-5 g-4">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+            <i class="bi bi-shield-check text-success display-4"></i>
+            <h4 class="mt-3 fw-bold">Kualitas Premium</h4>
+            <p class="text-muted mb-0">
+              Produk pilihan yang melalui proses produksi bersih (steril) agar
+              kualitasnya terjamin.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+            <i class="bi bi-heart text-danger display-4"></i>
+            <h4 class="mt-3 fw-bold">100% Handmade</h4>
+            <p class="text-muted mb-0">
+              Dibuat langsung dengan ketelitian tangan para produsen dan para
+              petani desa.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+            <i class="bi bi-globe2 text-primary display-4"></i>
+            <h4 class="mt-3 fw-bold">Ramah Di Kantong</h4>
+            <p class="text-muted mb-0">
+              Harga ekonomis langsung dari tangan pertama guna mendukung
+              perputaran ekonomi warga desa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center py-4 mt-auto">
+      <div class="container">
+        <p class="mb-1 fw-bold">UMKM Desa Karya Maju © 2026</p>
+        <p class="small text-white-50 mb-0">
+          Proyek Akhir UAS TIK - Front End Landing Page Responsif
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

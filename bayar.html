@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMKM Desa Karya Maju - Pembayaran</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --umkm-primary: #198754;
+        --umkm-secondary: #ff9800;
+        --umkm-light: #f4f7f4;
+      }
+      body {
+        background-color: var(--umkm-light);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      main {
+        flex: 1;
+      }
+      .navbar {
+        background-color: var(--umkm-primary) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .navbar-logo {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+      }
+      .metode-box {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid #dee2e6;
+      }
+      .metode-box:hover {
+        border-color: var(--umkm-primary);
+        background-color: #eef3ef;
+      }
+      input[type="radio"]:checked + .metode-box {
+        border-color: var(--umkm-secondary);
+        background-color: #e8f5e9;
+      }
+      .btn-success {
+        background-color: var(--umkm-primary) !important;
+        border-color: var(--umkm-primary) !important;
+      }
+      footer {
+        background-color: var(--umkm-primary);
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center"
+          href="index.html"
+        >
+          <img
+            src="https://i.ibb.co.com/zWyJqbP4/63d84f56-8a97-413e-bf5d-bd69e391b74b-removebg-preview.png"
+            alt="Logo"
+            class="navbar-logo me-2"
+          />
+          UMKM Desa Karya Maju
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto fw-medium">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tentang.html">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="katalog.html">Katalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="bayar.html">Bayar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="kontak.html">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7">
+          <div class="card p-4 shadow-sm rounded-4 border-0">
+            <h3 class="fw-bold mb-3 text-center text-dark">
+              <i class="bi bi-wallet2 text-success me-2"></i>Formulir Pembayaran
+            </h3>
+            <p class="text-muted text-center mb-4">
+              Lengkapi data dan pilih metode pembayaran yang Anda inginkan.
+            </p>
+
+            <form id="formOrder">
+              <div class="mb-3">
+                <label for="namaPembeli" class="form-label fw-medium"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="namaPembeli"
+                  placeholder="Masukkan nama Anda"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="namaProduk" class="form-label fw-medium"
+                  >Produk Yang Dipilih</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="namaProduk"
+                  placeholder="Pilih dari katalog atau ketik manual"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="jumlahProduk" class="form-label fw-medium"
+                  >Jumlah (Qty)</label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="jumlahProduk"
+                  value="1"
+                  min="1"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="alamatKirim" class="form-label fw-medium"
+                  >Alamat Pengiriman</label
+                >
+                <textarea
+                  class="form-control"
+                  id="alamatKirim"
+                  rows="3"
+                  placeholder="Tuliskan alamat lengkap pengiriman"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-medium d-block"
+                  >Metode Pembayaran</label
+                >
+                <div class="row g-3 justify-content-center">
+                  <!-- Pilihan QRIS -->
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      name="metodeBayar"
+                      id="payQRIS"
+                      value="QRIS"
+                      class="btn-check"
+                      checked
+                    />
+                    <label
+                      class="card p-3 text-center metode-box rounded-3 h-100"
+                      for="payQRIS"
+                    >
+                      <i class="bi bi-qr-code-scan fs-2 text-dark"></i>
+                      <span class="small fw-bold mt-2 d-block"
+                        >QRIS (Transfer)</span
+                      >
+                    </label>
+                  </div>
+                  <!-- Pilihan COD -->
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      name="metodeBayar"
+                      id="payCOD"
+                      value="COD (Bayar di Tempat)"
+                      class="btn-check"
+                    />
+                    <label
+                      class="card p-3 text-center metode-box rounded-3 h-100"
+                      for="payCOD"
+                    >
+                      <i class="bi bi-cash-coin fs-2 text-success"></i>
+                      <span class="small fw-bold mt-2 d-block"
+                        >COD (Bayar di Tempat)</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-success w-100 btn-lg fw-bold"
+                onclick="prosesPembayaran()"
+              >
+                <i class="bi bi-credit-card me-2"></i>Proses & Lihat Instruksi
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Instruksi -->
+    <div
+      class="modal fade"
+      id="modalInstruksi"
+      data-bs-backdrop="static"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title fw-bold" id="modalTitle">
+              Instruksi Pembayaran
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body text-center" id="modalBody"></div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+            <button
+              type="button"
+              class="btn btn-success fw-bold"
+              onclick="kirimBuktiWhatsApp()"
+            >
+              <i class="bi bi-whatsapp me-1"></i>Konfirmasi ke WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-4 mt-auto">
+      <div class="container">
+        <p class="mb-1 fw-bold">UMKM Desa Karya Maju © 2026</p>
+        <p class="small text-white-50 mb-0">
+          Proyek Akhir UAS TIK - Front End Landing Page Responsif
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Menunggu DOM selesai dimuat dengan aman
+      document.addEventListener("DOMContentLoaded", function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const produkParam = urlParams.get("produk");
+        if (produkParam) {
+          const inputProduk = document.getElementById("namaProduk");
+          if (inputProduk) {
+            inputProduk.value = decodeURIComponent(produkParam);
+          }
+        }
+      });
+
+      // Inisialisasi object dengan property default agar tidak undefined/error
+      let dataOrderGlobal = {
+        nama: "",
+        produk: "",
+        qty: "1",
+        alamat: "",
+        metode: "",
+      };
+
+      function prosesPembayaran() {
+        const namaInput = document.getElementById("namaPembeli");
+        const produkInput = document.getElementById("namaProduk");
+        const qtyInput = document.getElementById("jumlahProduk");
+        const alamatInput = document.getElementById("alamatKirim");
+        const metodeInput = document.querySelector(
+          'input[name="metodeBayar"]:checked',
+        );
+
+        if (!namaInput || !produkInput || !alamatInput || !metodeInput) {
+          alert("Komponen form tidak ditemukan!");
+          return;
+        }
+
+        const nama = namaInput.value.trim();
+        const produk = produkInput.value.trim();
+        const qty = qtyInput.value;
+        const alamat = alamatInput.value.trim();
+        const metode = metodeInput.value;
+
+        if (!nama || !produk || !alamat) {
+          alert("Harap lengkapi semua data formulir sebelum memproses!");
+          return;
+        }
+
+        // Menyimpan data secara aman ke global variable
+        dataOrderGlobal = { nama, produk, qty, alamat, metode };
+        const modalBody = document.getElementById("modalBody");
+
+        if (metode === "QRIS") {
+          modalBody.innerHTML = `
+            <p class="mb-3">Silakan pindai kode <b>QRIS</b> di bawah ini untuk menyelesaikan pembayaran:</p>
+            <img src="https://i.ibb.co.com/rGHtwRns/f0b4d18e-91aa-4083-b827-c4bfc9a83889.png" class="img-fluid rounded border p-2 mb-3" alt="QRIS Code" style="max-width: 220px;">
+            <p class="text-danger small fw-bold"><i class="bi bi-info-circle me-1"></i>Simpan bukti screenshot pembayaran Anda untuk dikirimkan ke admin.</p>
+          `;
+        } else if (metode === "COD (Bayar di Tempat)") {
+          modalBody.innerHTML = `
+            <i class="bi bi-truck text-success display-4 d-block mb-3"></i>
+            <p class="mb-2">Anda memilih metode <b>COD (Bayar di Tempat)</b>.</p>
+            <p class="text-muted small px-3">Pesanan akan langsung diproses dan dikirim ke alamat Anda. Silakan siapkan uang pas saat kurir desa kami mengantarkan barang.</p>
+            <div class="alert alert-warning small fw-medium mt-3 mb-0">Klik tombol di bawah untuk mengirim data pesanan ke WhatsApp Admin.</div>
+          `;
+        }
+
+        const myModal = new bootstrap.Modal(
+          document.getElementById("modalInstruksi"),
+        );
+        myModal.show();
+      }
+
+      function kirimBuktiWhatsApp() {
+        if (!dataOrderGlobal.nama || !dataOrderGlobal.produk) {
+          alert("Data pemesanan kosong atau tidak valid!");
+          return;
+        }
+
+        const nomorWA = "6281237669087";
+        let lampiranTeks =
+          dataOrderGlobal.metode === "QRIS"
+            ? "Berikut saya lampirkan bukti transfer/pembayarannya."
+            : "Mohon dikonfirmasi pengirimannya.";
+
+        const textPesan =
+          `Halo Admin Desa Karya Maju, saya telah melakukan pemesanan dengan rincian berikut:\n\n` +
+          `*Nama Pembeli :* ${dataOrderGlobal.nama}\n` +
+          `*Produk :* ${dataOrderGlobal.produk}\n` +
+          `*Jumlah (Qty) :* ${dataOrderGlobal.qty} pcs\n` +
+          `*Alamat Kirim :* ${dataOrderGlobal.alamat}\n` +
+          `*Metode Bayar :* ${dataOrderGlobal.metode}\n\n` +
+          `${lampiranTeks} Mohon segera diproses ya!`;
+
+        const urlWhatsApp = `https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(textPesan)}`;
+        window.open(urlWhatsApp, "_blank");
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
